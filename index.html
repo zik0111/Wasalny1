@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4F46E5">
+    <meta name="description" content="Track your location and get notified when approaching destinations">
+
+    <title>Travel Destination Tracker</title>
+
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Travel Destination Tracker</h1>
+            <p>Get notified when approaching your destination</p>
+        </div>
+
+        <div class="permission-warning" id="permissionWarning">
+            <strong>⚠️ Location Permission Required</strong>
+            <p>Please enable location access to use this app.</p>
+        </div>
+
+        <div class="notification-badge" id="notificationBadge"></div>
+
+        <div class="card">
+            <h2 class="card-title">🗺️ Select Destination</h2>
+
+            <div id="map"></div>
+
+            <div class="form-group">
+                <label>Destination Coordinates</label>
+                <div class="coord-input">
+                    <input type="number" id="destLat" step="any" placeholder="Latitude">
+                    <input type="number" id="destLng" step="any" placeholder="Longitude">
+                </div>
+                <p class="help-text">Click on the map to set destination</p>
+            </div>
+
+            <div class="form-group">
+                <label for="radius">Notification Radius (meters)</label>
+                <select id="radius">
+                    <option value="100">100m (Very Close)</option>
+                    <option value="500" selected>500m (Close)</option>
+                    <option value="1000">1km (Nearby)</option>
+                    <option value="2000">2km (Approaching)</option>
+                    <option value="5000">5km (Far)</option>
+                </select>
+            </div>
+
+             <div class="btn-grid">
+                <button class="btn btn-primary" id="startBtn">
+                    <span id="startBtnText">Start Tracking</span>
+                </button>
+                <button class="btn btn-danger" id="stopBtn">
+                    Stop Tracking
+                </button>
+            </div>
+        </div>
+
+        <div class="status-card" id="statusCard" style="display:none;">
+            <h3>📊 Tracking Status</h3>
+            <div class="status-info">
+                <div class="info-item">
+                    <div class="info-label">Distance</div>
+                    <div class="info-value" id="distanceValue">--</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Status</div>
+                    <div class="info-value" id="statusValue">--</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer class="footer">
+    <div class="footer-content">
+        <p><span class="footer-name">Abdalrahman</span></p>
+        <p>© 2026 Travel Destination Tracker</p>
+        
+    </div>
+</footer>
+
+
+
+
+   
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+   
+    <script src="app.js"></script>
+</body>
+</html>
